@@ -1,50 +1,36 @@
-import { skills, finds, layers, steps } from './content.js';
-import { minerals, art, scenes } from './art.js';
-import { addDirt } from './dirt.js';
-import { puzzle } from './puzzle.js';
-import { codecraft, markup } from './codecraft.js';
-import { World } from './world.js';
-import { clamp, reduced } from './util.js';
-const $ = id => document.getElementById(id);
+import { steps, projects, scores, skills, record } from './content.js';
+import { scene } from './scene.js';
+const $ = id => document.getElementById(id), root = document.documentElement, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('h1 .w').forEach(w => { w.innerHTML = [...w.textContent].map((c, i) => `<span class="l" style="--r:${[-5, 4, -3, 6, -4, 3, -6][i % 7]}deg">${c}</span>`).join(''); });
-document.querySelector('h1 .w:last-child').insertAdjacentHTML('beforeend', '<i id="ground"></i>');
-$('packets').innerHTML = skills.map((s, i) => `<article class="packet" style="--c:${minerals[s.stone][0]};--t:${[-2.4, 1.6, -1.2, 2.6][i % 4]}deg"><svg viewBox="0 0 120 150" aria-hidden="true">${minerals[s.stone][1]}</svg><h4>${s.name}</h4><ul>${s.items.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
-$('rows').innerHTML = finds.map((f, i) => `<article class="row"><i class="way" style="--x:${i % 2 ? 51.2 : 48.6}%;top:20%"></i><i class="way" style="--x:${i % 2 ? 51.2 : 48.6}%;top:78%"></i>${f.art === 'map' ? `<div class="mini">${markup}</div>` : `<div class="art"><svg viewBox="0 0 500 500" role="img" aria-label="Illustration for ${f.name}">${art[f.art]()}</svg></div>`}<div><h3>${f.name}</h3><p class="line">${f.line}</p><p>${f.text}</p>${f.stack ? `<p class="stack">${f.stack}</p>` : ''}<div>${f.links.map(([t, u]) => `<a class="btn" href="${u}" aria-label="${t}: ${f.name}">${t}</a>`).join('')}</div></div></article>`).join('');
-document.querySelectorAll('.art').forEach(addDirt);
-const BEDS = [['#c9efe0', '#0b3b40'], ['#ffd070', '#2a0f28'], ['#ff8f6b', '#2a0f28'], ['#b04a78', '#fff1cf'], ['#4a2a6e', '#fff1cf']];
-$('beds').innerHTML = layers.map((l, i) => `<li style="--c:${BEDS[i % 5][0]};--i:${BEDS[i % 5][1]}"><b>${l.when}</b><div><h3>${l.what}</h3><p>${l.note}</p></div></li>`).join('');
-codecraft(document.querySelector('.mini'));
-$('steps').innerHTML = steps.map(s => `<li><svg viewBox="0 0 340 260" aria-hidden="true">${scenes[s.art]()}</svg><h3>${s.name}</h3><p>${s.text}</p></li>`).join('');
-puzzle($('patch'), $('say'), $('again'));
+// Text
+document.querySelector('h1').innerHTML = ['Abhavya', 'Jha'].map(w => `<b aria-hidden="true">${[...w].map(c => `<span>${c}</span>`).join('')}</b>`).join('');
+$('steps').innerHTML = steps.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
+const extra = {
+  pages: `<div class="acts asks"><button aria-pressed="true">When is payment due?</button><button aria-pressed="false">Who can end the contract?</button><button aria-pressed="false">What is the CEO’s salary?</button></div><p class="reply" aria-live="polite"></p>`,
+  campus: `<p class="acts"><button id="claim">Claim another cell</button></p>`,
+  towers: `<dl class="scores">${scores.map(([n, v], i) => `<div class="${i ? '' : 'win'}"><dt>${n}</dt><dd>${v.toFixed(3)}</dd></div>`).join('')}</dl>`,
+};
+$('work').innerHTML = projects.map(p => `<section class="stage" data-shape="${p.shape}"><div class="copy"><h2 class="grow">${p.name}</h2><p class="lead">${p.line}</p><p>${p.text}</p>${extra[p.shape] || ''}<p class="links">${p.links.map(([t, u]) => `<a href="${u}" aria-label="${t}: ${p.name}">${t}</a>`).join('')}</p><p class="stack">${p.stack}</p><p class="note">${p.note || 'Tower heights are the PR-AUC scores listed, on the IEEE-CIS test set. Random guessing scores about 0.045.'}</p></div></section>`).join('');
+for (const [id, rows] of [['skills', skills], ['record', record]]) $(id).innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 
-document.fonts.load('80px Bagel').catch(() => {}).then(() => {
-  const world = new World(), sun = $('sun');
-  window.__world = world;
-  const place = () => { const [x, y] = world.sunAt(); sun.style.left = x + 'px'; sun.style.top = y + 'px'; sun.setAttribute('aria-valuenow', Math.round(world.time * 100)); sun.setAttribute('aria-valuetext', ['Dawn', 'Day', 'Sunset', 'Night'][world.time < .16 ? 0 : world.time < .47 ? 1 : world.time < .82 ? 2 : 3]); document.documentElement.style.setProperty('--sky-ink', world.palette().ink); };
-  const paint = () => world.frame(performance.now(), true);
-  const setTime = t => { world.time = clamp(t); sun.classList.add('used'); place(); if (reduced) paint(); };
-  let held = false;
-  sun.addEventListener('pointerdown', e => { held = true; sun.setPointerCapture(e.pointerId); });
-  sun.addEventListener('pointermove', e => { if (held) setTime((e.clientX / world.w - .1) / .82); });
-  for (const n of ['pointerup', 'pointercancel']) sun.addEventListener(n, () => { held = false; });
-  sun.addEventListener('keydown', e => { const d = { ArrowRight: .04, ArrowUp: .04, ArrowLeft: -.04, ArrowDown: -.04 }[e.key]; if (d) { e.preventDefault(); setTime(world.time + d); } });
-  addEventListener('pointermove', e => { world.pointer = [e.clientX, e.clientY]; }, { passive: true });
+// Scene
+const stops = [...document.querySelectorAll('[data-shape]')].map(el => ({ el, shape: el.dataset.shape })), sc = scene($('scene'), stops, $('labels'), reduced);
+let tr = 0, cl = 0; $('retrace').onclick = () => sc?.set('graph', tr = (tr + 1) % 3); $('claim').onclick = () => sc?.set('campus', cl = (cl + 1) % 4);
+const asks = [...document.querySelectorAll('.asks button')], reply = document.querySelector('.reply'), said = ['Within 30 days of the invoice. Page 3.', 'Either side, with 60 days’ written notice. Page 5.', 'That is not in this document.'];
+const ask = i => { asks.forEach((b, j) => b.setAttribute('aria-pressed', j === i)); reply.textContent = said[i]; sc?.set('pages', i); }; asks.forEach((b, i) => b.onclick = () => ask(i)); ask(0);
 
-  // relayout when the page really changes size, not when a phone hides its address bar
-  let size = '', timer;
-  const check = () => { const s = document.documentElement.clientWidth + ':' + $('about').offsetHeight + ':' + $('finds').offsetHeight + ':' + $('layers').offsetHeight + ':' + $('research').offsetHeight + (matchMedia('(pointer:fine)').matches ? innerHeight : ''); if (s === size) return; size = s; world.layout(); place(); if (reduced) paint(); };
-  size = ''; check();
-  new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(check, 120); }).observe(document.body);
-  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(check, 120); });
+// Page tone, menu marker, and headings that gain weight as they arrive
+const secs = [...document.querySelectorAll('section')], links = [...document.querySelectorAll('nav a')], grow = [...document.querySelectorAll('.grow')];
+const onScroll = () => {
+  const h = innerHeight, now = secs.findLast(s => s.getBoundingClientRect().top < h * .5) || secs[0]; root.dataset.tone = now.dataset.tone || '';
+  const on = links.findLast(a => document.querySelector(a.hash).getBoundingClientRect().top < h * .5); links.forEach(a => { a.classList.toggle('on', a === on); a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  if (!reduced) for (const el of grow) { const y = el.getBoundingClientRect().top / h; if (y > -.5 && y < 1.2) el.style.setProperty('--w', Math.round(720 - 420 * Math.min(1, Math.max(0, (y - .25) / .7)))); }
+};
+addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
-  const links = [...document.querySelectorAll('nav a')];
-  const mark = () => { const y = scrollY + innerHeight * .45; let on = null; for (const a of links) if (document.querySelector(a.hash).offsetTop <= y) on = a; links.forEach(a => { a.classList.toggle('on', a === on); a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
-  addEventListener('scroll', () => { mark(); if (reduced) paint(); }, { passive: true }); mark();
-
-  if (reduced) paint();
-  else {
-    const loop = t => { if (!window.__hold) world.frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-    document.querySelectorAll('.l').forEach((l, i) => { setTimeout(() => l.classList.add('up'), 200 + i * 80); setTimeout(() => l.classList.remove('up'), 420 + i * 80); });
-  }
-});
+// The name reacts to the pointer, letter by letter
+if (!reduced) {
+  const L = [...document.querySelectorAll('h1 span')], w = L.map(() => 300); let px = -1e4, py = 0; const t0 = performance.now();
+  addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+  const tick = n => { if (scrollY < innerHeight) L.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.hypot(px - r.left - r.width / 2, py - r.top - r.height / 2) / (innerWidth * .16), wave = 430 + 130 * Math.sin((n - t0) / 1100 - i * .5), goal = Math.min(800, wave + 380 * Math.exp(-d * d)); w[i] += (goal - w[i]) * .08; el.style.setProperty('--w', w[i].toFixed(0)); }); requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+}

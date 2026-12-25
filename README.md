@@ -1,26 +1,12 @@
-# Abhavya Jha's portfolio
+# Portfolio
 
-One illustrated page you dig through, from a field at sunset down to a crystal cave. Plain HTML, CSS and JavaScript with no build step and no dependencies.
+Personal site of Abhavya Jha. Plain HTML, CSS and JavaScript with no build step.
 
-## Run it
+    python3 -m http.server 8000
 
-```
-python3 -m http.server 8000
-```
+- `js/content.js`: projects, skills, scores and milestones. Most text edits happen here; the opening, research and about text is in `index.html`.
+- `js/shapes.js`: the 3D forms. Every form is the same cloud of points rearranged, and the last few percent are always the orange ones.
+- `js/scene.js`: WebGL drawing, scroll morphing and labels.
+- `js/main.js`: page behaviour and buttons.
 
-Then open http://localhost:8000. Any static host works: point it at this folder.
-
-## Change it
-
-| To change | Edit |
-|---|---|
-| Projects, skills, timeline, research steps | `js/content.js` |
-| Intro, research text, contact links | `index.html` |
-| Colours of the sky and the soil | `PAL` and `SOIL` at the top of `js/world.js` |
-| Project illustrations | `js/art.js` |
-
-A new project needs an entry in `finds` and a drawing with the same `art` name in `js/art.js`.
-
-The other files: `digger.js` draws the robot guide, `puzzle.js` is the root puzzle, `codecraft.js` is the small campus map, `dirt.js` is the sand over each project.
-
-Fonts are Bagel Fat One and Onest, both under the Open Font License (see `fonts/licenses`).
+Follows the device's light or dark setting and shows still forms when reduced motion is on. Fonts are Funnel Display and Funnel Sans (SIL Open Font License, see `fonts/licenses`).

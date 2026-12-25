@@ -4,80 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abhavya Jha</title>
-<meta name="description" content="Abhavya Jha, computer engineering student. Scroll to dig through the projects.">
-<meta name="claude:search" content="Portfolio of Abhavya Jha, a computer engineering student. The page is an illustrated dig: it starts in a flower field at sunset and scrolling tunnels down through coloured soil, past a root-tracing puzzle about AI security and buried projects, to a crystal cave with contact links.">
+<meta name="description" content="Abhavya Jha, computer engineering student building backends and AI systems.">
+<meta name="claude:search" content="Portfolio of Abhavya Jha, a computer engineering student who builds backends and AI systems. One cloud of thousands of points fills the screen and reshapes itself on scroll: a flowing ribbon, a layered network, a stack of pages, a small city, a narrowing forecast, towers. One group of orange-red points always marks the thing that was found.">
 <link rel="icon" href="favicon.svg">
-<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
-<canvas id="world" aria-hidden="true"></canvas>
-<canvas id="front" aria-hidden="true"></canvas>
-
+<a class="skip" href="#research">Skip to content</a>
 <header>
-  <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#research">Research</a><a href="#finds">Projects</a><a href="#layers">Timeline</a><a href="#contact">Contact</a>
-  </nav>
+  <a class="name" href="#top">Abhavya Jha</a>
+  <nav aria-label="Sections"><a href="#research">Research</a><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
-
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
 <main>
-  <section id="top">
-    <button id="sun" role="slider" aria-label="Time of day" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span>Drag me</span></button>
-    <p class="hello">I build backends and AI systems, and I dig until I know why they broke.</p>
-    <h1 aria-label="Abhavya Jha"><span class="w" aria-hidden="true">Abhavya</span> <span class="w" aria-hidden="true">Jha</span></h1>
-    <i class="way" style="--x:70.4%;--xm:84%;top:86%"></i>
-    <a class="dig btn" href="#about">Start digging</a>
-  </section>
-
-  <section id="about">
-    <i class="way" style="--x:74%;top:26%"></i><i class="way" style="--x:74%;top:44%"></i><i class="way" style="--x:16%;top:68%"></i><i class="way" style="--x:16%;top:86%"></i>
+  <section id="top" data-shape="ribbon">
+    <h1 aria-label="Abhavya Jha"></h1>
     <div class="intro">
-      <h2>Hi, I’m Abhavya</h2>
-      <p>I’m a computer engineering student at Thapar Institute in Patiala, from Delhi NCR. Most of what I make sits where backend engineering meets AI: pipelines, retrieval, and models that have to explain themselves.</p>
-      <p>I like tracing things back to where they started, so this page is a dig. Away from the keyboard it’s art, music, badminton and cooking.</p>
-    </div>
-    <div class="shed">
-      <h3>What I work with</h3>
-      <div id="packets"></div>
+      <p>I build backends and AI systems that can show where their answers came from.</p>
+      <p class="quiet">Computer engineering student at Thapar Institute, researching AI security.</p>
     </div>
   </section>
 
-  <section id="research">
-    <i class="way" style="--x:41%;top:13%"></i><i class="way" style="--x:40%;top:46%"></i><i class="way" style="--x:33.7%;top:68%"></i><i class="way" style="--x:33.7%;top:92%"></i>
-    <div class="ask">
-      <div>
-        <h2>What made the AI get it wrong?</h2>
-        <p class="line">When an AI gives a wrong answer, something it relied on may have been planted. I work on tracing it back.</p>
-        <p>This is my research in AI security and forensics, supervised by faculty at Thapar since October 2026. It is the biggest thing I’m working on, and the results will go here once they are published.</p>
-        <p class="try"><b>Try the idea by hand.</b> One of these stones is a fake. Tap any of them and it tells you how many roots away the fake is.</p>
-        <p id="say" aria-live="polite">No digs yet.</p>
-        <button id="again" class="btn">Try another</button>
-      </div>
-      <div id="patch"></div>
+  <section id="research" class="stage" data-shape="graph" data-tone="flip">
+    <div class="copy">
+      <h2 class="grow">What made the AI get it wrong?</h2>
+      <p class="lead">When an AI gives a wrong answer, something it relied on may have been planted. I work on tracing it back.</p>
+      <p>This is my research in AI security and forensics, supervised by faculty at Thapar since October 2026. It is the biggest thing I’m working on, and the results will go here once they are published.</p>
+      <p class="acts"><button id="retrace">Trace another one</button></p>
+      <p class="note">An illustration of the idea, not research data.</p>
     </div>
-    <ol id="steps"></ol>
   </section>
 
-  <section id="finds">
-    <div class="head"><h2>Things I dug up</h2></div>
-    <div id="rows"></div>
-  </section>
+  <section id="method" data-tone="flip"><ol id="steps"></ol></section>
 
-  <section id="layers">
-    <i class="way" style="--x:12%;top:12%"></i><i class="way" style="--x:9%;top:50%"></i><i class="way" style="--x:14%;top:88%"></i>
-    <h2>Timeline</h2>
-    <ol id="beds"></ol>
-  </section>
+  <div id="work"></div>
 
-  <section id="contact">
-    <i class="way" style="--x:17%;top:50%"></i><i class="way" style="--x:50%;--xm:50%;top:76%" id="floor"></i>
-    <div class="deep">
-      <h2>You made it to the bottom</h2>
-      <p>The light is on. Come and say hello.</p>
-      <p class="links"><a class="btn" href="mailto:abhavyawork@gmail.com">abhavyawork@gmail.com</a><a class="btn" href="mailto:ajha2_be24@thapar.edu">ajha2_be24@thapar.edu</a><a class="btn" href="https://github.com/Ajha2005">GitHub</a><a class="btn" href="https://linkedin.com/in/abhavya-jha">LinkedIn</a></p>
+  <section id="about" class="stage" data-shape="braid">
+    <div class="copy">
+      <h2 class="grow">Where backend engineering meets AI</h2>
+      <p class="lead">That’s where most of what I make sits: pipelines, retrieval, and models that have to explain themselves.</p>
+      <p>I’m from Delhi NCR and study computer engineering in Patiala. Away from the keyboard it’s art, music, badminton and cooking.</p>
     </div>
-    <a class="up" href="#top">Climb back to the surface</a>
+  </section>
+  <section id="lists">
+    <div><h3>What I work with</h3><dl id="skills"></dl></div>
+    <div><h3>Education and recognition</h3><dl id="record"></dl></div>
+  </section>
+
+  <section id="contact" data-shape="ripple" data-tone="signal">
+    <h2>Say hello</h2>
+    <p class="mail"><a href="mailto:abhavyawork@gmail.com">abhavyawork@gmail.com</a><a href="mailto:ajha2_be24@thapar.edu">ajha2_be24@thapar.edu</a></p>
+    <p class="links"><a href="https://github.com/Ajha2005">GitHub</a><a href="https://linkedin.com/in/abhavya-jha">LinkedIn</a></p>
   </section>
 </main>
 <script type="module" src="js/main.js"></script>
