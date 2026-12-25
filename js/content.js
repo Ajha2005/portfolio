@@ -10,9 +10,9 @@ export const projects = [
   {
     shape: 'pages', note: 'A sketch of how an answer stays tied to its page, with sample questions.', name: 'DocuQuery',
     line: 'Ask a PDF a question and get an answer that shows its page number.',
-    text: 'It only answers when retrieval finds evidence, so it can say “not in this document” instead of guessing. Uploads run through a background queue, and 16 tests run against live Postgres and Redis on every push.',
-    stack: 'FastAPI, PostgreSQL with pgvector, sentence-transformers, RQ, Redis, Docker',
-    links: [['Code', 'https://github.com/Ajha2005/DocuQuery']],
+    text: 'It only answers when retrieval finds evidence, so it can say “not in this document” instead of guessing. Click a page citation and the PDF opens beside the answer with the closest passage highlighted. Embeddings run locally, and tests run against a live Postgres on every push. The demo has a sample PDF ready to try.',
+    stack: 'FastAPI, PostgreSQL with pgvector, ONNX Runtime, Groq, pdf.js, Vercel, Neon',
+    links: [['Try it live', 'https://docu-query-blond.vercel.app'], ['Code', 'https://github.com/Ajha2005/DocuQuery']],
   },
   {
     shape: 'campus', note: 'A sketch of the campus map, not live data.', name: 'CodeCraft',
