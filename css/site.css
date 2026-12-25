@@ -1,13 +1,22 @@
 @font-face{font-family:"Funnel Display";src:url(../fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Funnel Sans";src:url(../fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @property --bg{syntax:"<color>";inherits:true;initial-value:#fff}
-@property --ink{syntax:"<color>";inherits:true;initial-value:#111215}
-@property --signal{syntax:"<color>";inherits:true;initial-value:#ff4a1c}
-:root{color-scheme:light;--L:#fff;--K:#111215;--bg:var(--L);--ink:var(--K);--signal:#ff4a1c;--soft:color-mix(in srgb,var(--ink) 70%,var(--bg));--rule:color-mix(in srgb,var(--ink) 20%,var(--bg));--g:clamp(22px,5vw,88px);transition:--bg .7s,--ink .7s,--signal .7s}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--L:#0e0f12;--K:#f1f1ee}}
-:root[data-theme=dark]{color-scheme:dark;--L:#0e0f12;--K:#f1f1ee}
-:root[data-tone=flip]{--bg:var(--K);--ink:var(--L)}
-:root[data-tone=signal]{--bg:#ff4a1c;--ink:#111215;--signal:#fff;--soft:#111215}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0a1033}
+@property --signal{syntax:"<color>";inherits:true;initial-value:#2446ff}
+@property --c1{syntax:"<color>";inherits:true;initial-value:#0092b8}
+@property --c2{syntax:"<color>";inherits:true;initial-value:#7a2fe0}
+@property --grad{syntax:"<number>";inherits:true;initial-value:1}
+/* paper and ink, then the accent and the two gradient colours for light (l) and dark (d) backgrounds */
+:root{--paper:#fff;--navy:#0a1033;--sl:#2446ff;--l1:#0092b8;--l2:#7a2fe0;--sd:#5c7cff;--d1:#3fd8ee;--d2:#a884ff;
+color-scheme:light;--bg:var(--paper);--ink:var(--navy);--signal:var(--sl);--c1:var(--l1);--c2:var(--l2);--grad:1;--soft:color-mix(in srgb,var(--ink) 70%,var(--bg));--rule:color-mix(in srgb,var(--ink) 20%,var(--bg));--g:clamp(22px,5vw,88px);transition:--bg .7s,--ink .7s,--signal .7s,--c1 .7s,--c2 .7s,--grad .7s}
+:root[data-tone=flip]{--bg:var(--navy);--ink:var(--paper);--signal:var(--sd);--c1:var(--d1);--c2:var(--d2)}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:var(--navy);--ink:var(--paper);--signal:var(--sd);--c1:var(--d1);--c2:var(--d2)}
+ :root[data-tone=flip]{--bg:var(--paper);--ink:var(--navy);--signal:var(--sl);--c1:var(--l1);--c2:var(--l2)}
+}
+:root[data-tone=signal]{--bg:var(--sl);--ink:#fff;--signal:#fff;--soft:#fff;--grad:0}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(115deg,#5a22d6,#1557ff);opacity:0;transition:opacity .7s}
+[data-tone=signal] body::before{opacity:1}[data-tone=signal] header{background:none}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;background:var(--bg);scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:17px/1.6 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
@@ -63,4 +72,4 @@ h1{font-size:clamp(60px,12.4vw,240px);line-height:.84;letter-spacing:-.05em;marg
 @media(max-width:520px){header .name{display:none}header{justify-content:flex-start}nav{gap:22px}#lists dl div{grid-template-columns:5.2em minmax(0,1fr)}}
 @media(min-width:860px) and (max-height:780px){.stage .copy{padding:70px 0 16px;font-size:16px;line-height:1.5}.stage .copy p{margin-bottom:.7em}.stage .copy h2{font-size:clamp(38px,8.2vh,64px)}.stage .lead{font-size:19px}}
 .flat #scene,.flat #labels{display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:root,body::before{transition:none}}

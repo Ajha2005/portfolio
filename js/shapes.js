@@ -1,5 +1,5 @@
 // Every form on the page is the same cloud of points, rearranged.
-// The last `hot` points are always the orange ones, so the same thread of
+// The last `hot` points are always the accent-coloured ones, so the same thread of
 // points becomes the traced answer, the cited line, the claimed cell and so on.
 import { scores } from './content.js';
 function rng(s) { return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
