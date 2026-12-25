@@ -12,7 +12,7 @@ export const projects = [
     line: 'Ask a PDF a question and get an answer that shows its page number.',
     text: 'It only answers when retrieval finds evidence, so it can say “not in this document” instead of guessing. Uploads run through a background queue, and 16 tests run against live Postgres and Redis on every push.',
     stack: 'FastAPI, PostgreSQL with pgvector, sentence-transformers, RQ, Redis, Docker',
-    links: [['Try it live', 'https://docuquery-production-9d5f.up.railway.app'], ['Code', 'https://github.com/Ajha2005/DocuQuery']],
+    links: [['Code', 'https://github.com/Ajha2005/DocuQuery']],
   },
   {
     shape: 'campus', note: 'A sketch of the campus map, not live data.', name: 'CodeCraft',
