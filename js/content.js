@@ -31,8 +31,8 @@ export const projects = [
   {
     shape: 'field', note: 'Each stem is a sample transaction. One doesn’t belong.', name: 'FinSight',
     line: 'Feed it a bank statement and it finds the odd one out.',
-    text: 'Every payment is one dot, and the dots regroup by date, category or how unusual they are. An Isolation Forest marks the odd ones, each with a plain reason you can check. Statements are analysed in memory and never stored. The demo has a sample statement ready to try.',
-    stack: 'FastAPI, scikit-learn, JavaScript, Canvas, Vercel',
+    text: 'Set it up on your own server and it emails you a report every Monday, without being asked. An Isolation Forest marks unusual payments, each with a plain reason you can check. In the live demo every payment is a dot that regroups by date, category or how unusual it is, the weekly report shows on the page, and your statement is never stored.',
+    stack: 'FastAPI, scikit-learn, PostgreSQL, APScheduler, Canvas, Docker, Vercel',
     links: [['Try it live', 'https://finsight-chi-green.vercel.app'], ['Code', 'https://github.com/Ajha2005/finsight']],
   },
   {
