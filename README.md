@@ -9,6 +9,6 @@ Personal site of Abhavya Jha. Plain HTML, CSS and JavaScript with no build step.
 - `js/scene.js`: WebGL drawing, scroll morphing and labels.
 - `js/main.js`: page behaviour and buttons.
 
-Follows the device's light or dark setting and shows still forms when reduced motion is on. Fonts are Funnel Display and Funnel Sans (SIL Open Font License, see `fonts/licenses`).
+Dark for everyone. Colours are at the top of `css/site.css`. Shows still forms when reduced motion is on. Fonts are Funnel Display and Funnel Sans (SIL Open Font License, see `fonts/licenses`).
 
 Vercel deploys every push to `main`. The first version of the site is on the `version-1` branch.

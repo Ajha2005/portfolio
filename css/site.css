@@ -1,21 +1,16 @@
 @font-face{font-family:"Funnel Display";src:url(../fonts/funnel-display-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
 @font-face{font-family:"Funnel Sans";src:url(../fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
-@property --bg{syntax:"<color>";inherits:true;initial-value:#fff}
-@property --ink{syntax:"<color>";inherits:true;initial-value:#0a1033}
-@property --signal{syntax:"<color>";inherits:true;initial-value:#2446ff}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#04071a}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#f2f4ff}
+@property --signal{syntax:"<color>";inherits:true;initial-value:#3f66ff}
 @property --c1{syntax:"<color>";inherits:true;initial-value:#0092b8}
 @property --c2{syntax:"<color>";inherits:true;initial-value:#7a2fe0}
 @property --grad{syntax:"<number>";inherits:true;initial-value:1}
-/* paper and ink, then the accent and the two gradient colours for light (l) and dark (d) backgrounds */
-:root{--paper:#fff;--navy:#0a1033;--sl:#2446ff;--l1:#0092b8;--l2:#7a2fe0;--sd:#5c7cff;--d1:#3fd8ee;--d2:#a884ff;
-color-scheme:light;--bg:var(--paper);--ink:var(--navy);--signal:var(--sl);--c1:var(--l1);--c2:var(--l2);--grad:1;--soft:color-mix(in srgb,var(--ink) 70%,var(--bg));--rule:color-mix(in srgb,var(--ink) 20%,var(--bg));--g:clamp(22px,5vw,88px);transition:--bg .7s,--ink .7s,--signal .7s,--c1 .7s,--c2 .7s,--grad .7s}
-:root[data-tone=flip]{--bg:var(--navy);--ink:var(--paper);--signal:var(--sd);--c1:var(--d1);--c2:var(--d2)}
-@media(prefers-color-scheme:dark){
- :root{color-scheme:dark;--bg:var(--navy);--ink:var(--paper);--signal:var(--sd);--c1:var(--d1);--c2:var(--d2)}
- :root[data-tone=flip]{--bg:var(--paper);--ink:var(--navy);--signal:var(--sl);--c1:var(--l1);--c2:var(--l2)}
-}
-:root[data-tone=signal]{--bg:var(--sl);--ink:#fff;--signal:#fff;--soft:#fff;--grad:0}
-body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(115deg,#5a22d6,#1557ff);opacity:0;transition:opacity .7s}
+/* A dark site throughout: near-black navy, a deep cobalt band for research, a cobalt to violet close. */
+:root{color-scheme:dark;--bg:#04071a;--ink:#f2f4ff;--signal:#3f66ff;--c1:#2fd3ee;--c2:#9d63ff;--grad:1;--soft:color-mix(in srgb,var(--ink) 70%,var(--bg));--rule:color-mix(in srgb,var(--ink) 20%,var(--bg));--g:clamp(22px,5vw,88px);transition:--bg .7s,--ink .7s,--signal .7s,--c1 .7s,--c2 .7s,--grad .7s}
+:root[data-tone=flip]{--bg:#0b1a66;--signal:#86a0ff;--c1:#4fd6ea;--c2:#b79bff}
+:root[data-tone=signal]{--bg:#1a1c9c;--ink:#fff;--signal:#fff;--soft:#fff;--grad:0}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(115deg,#2c0d78,#0b35c4);opacity:0;transition:opacity .7s}
 [data-tone=signal] body::before{opacity:1}[data-tone=signal] header{background:none}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;background:var(--bg);scroll-behavior:smooth}
